@@ -1,6 +1,6 @@
 image:
   repository: localhost:5002/django-app
-  tag: "2-8fe306c"
+  tag: "1-7960509"
   pullPolicy: IfNotPresent
 
 service:
