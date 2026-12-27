@@ -1,0 +1,43 @@
+image:
+  repository: localhost:5002/django-app
+  tag: "initial"
+  pullPolicy: IfNotPresent
+
+service:
+  type: LoadBalancer
+  port: 80
+  targetPort: 8000
+
+config:
+  DJANGO_DEBUG: "0"
+  DJANGO_ALLOWED_HOSTS: "*"
+  POSTGRES_DB: django_db
+  POSTGRES_USER: django_user
+  POSTGRES_PORT: "5432"
+
+secrets:
+  DJANGO_SECRET_KEY: change-me-in-production
+  POSTGRES_PASSWORD: django_password
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+postgres:
+  image: postgres:17-alpine
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
